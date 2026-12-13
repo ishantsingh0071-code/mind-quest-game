@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10152d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>MIND QUEST — Psychology of Numbers</title>
+<style>
+:root{--bg:#0b1022;--panel:#151d3a;--panel2:#1d2850;--text:#f5f7ff;--muted:#aab5d6;--cyan:#63e6ff;--purple:#a78bfa;--green:#55e6a5;--red:#ff7188;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#26356b 0,transparent 35%),radial-gradient(circle at 100% 35%,#39275e 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.app{max-width:760px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:14px}.pill{border:1px solid #394777;border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,rgba(28,39,78,.96),rgba(17,25,51,.96));border:1px solid #354372;border-radius:24px;padding:22px;box-shadow:0 18px 50px #0005}
+.hero{text-align:center;padding:30px 18px}.orb{width:104px;height:104px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 35% 30%,#b6f6ff,#7365e9 50%,#292b69);box-shadow:0 0 45px #6a8dff88}
+h1{font-size:clamp(29px,7vw,46px);line-height:1.05;margin:8px 0}h2{margin:0 0 8px;font-size:24px}p{color:var(--muted);line-height:1.55}.accent{color:var(--cyan)}.sub{font-size:13px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.primary{width:100%;padding:15px 18px;border-radius:15px;background:linear-gradient(90deg,#5bdcf5,#a78bfa);color:#10152d;font-weight:850;margin-top:12px;box-shadow:0 8px 24px #5bdcf533}
+.secondary{padding:12px 15px;border-radius:13px;background:#29365f;color:var(--text);font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.level{background:#192448;border:1px solid #354372;border-radius:17px;padding:15px;text-align:left;color:var(--text);min-height:112px}.level:disabled{opacity:.42}.level strong{display:block;margin:8px 0 4px}.level small{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.stats{display:flex;gap:9px}.stat{flex:1;background:#111a37;border-radius:14px;padding:11px;text-align:center}.stat b{display:block;font-size:22px;color:var(--cyan)}.stat small{color:var(--muted);font-size:11px}
+.progress{height:8px;background:#303b61;border-radius:20px;overflow:hidden;margin:14px 0 20px}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0;transition:width .25s}
+.question{font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.25;margin:18px 0}.answers{display:grid;gap:10px}.answer{padding:15px;text-align:left;border-radius:14px;background:#202d55;border:1px solid #3a4b7b;color:var(--text);font-weight:700}.answer:disabled{cursor:default}.answer.correct{border-color:var(--green);background:#164c43}.answer.wrong{border-color:var(--red);background:#54283b}
+.feedback{margin-top:16px;padding:16px;border-radius:15px;background:#111a37;border:1px solid #354372}.feedback h3{margin:0 0 6px}.feedback p{margin:5px 0}.tag{display:inline-block;padding:5px 9px;border-radius:999px;background:#26365f;color:var(--cyan);font-size:11px;font-weight:800}
+.hidden{display:none!important}.footer{text-align:center;color:#7785ad;font-size:11px;margin:22px 0 0}.bigscore{font-size:48px;font-weight:900;color:var(--gold);text-align:center}.notice{font-size:12px;color:#8f9dc4;margin-top:14px}
+@media(max-width:420px){.app{padding:13px}.panel{padding:17px}.grid{gap:9px}.level{padding:12px}}
+</style></head>
+<body><main class="app">
+<div class="top"><div class="brand">✦ MIND QUEST</div><div class="pill">MATH × MIND × AWARENESS</div></div>
+<section id="home" class="panel hero">
+<div class="orb">🧠</div><div class="sub">The psychology of numbers</div><h1>Think beyond<br><span class="accent">the answer.</span></h1>
+<p>Enter five puzzle rooms. Train your maths skills, question first impressions and learn how everyday decisions can fool us.</p>
+<button class="primary" onclick="showLevels()">START YOUR QUEST →</button>
+<div class="notice">A learning game — not a psychological test or measure of intelligence.</div>
+</section>
+<section id="levels" class="panel hidden">
+<div class="row"><div><div class="sub">Choose your challenge</div><h2>Five mind rooms</h2></div><button class="secondary" onclick="goHome()">HOME</button></div>
+<div class="stats" style="margin-top:15px"><div class="stat"><b id="homeMath">0</b><small>MATHS POINTS</small></div><div class="stat"><b id="homeMind">0</b><small>MIND POINTS</small></div></div>
+<div id="levelGrid" class="grid"></div>
+</section>
+<section id="play" class="panel hidden">
+<div class="row"><div><span class="tag" id="levelTag">LEVEL 1</span><div class="sub" id="levelName" style="margin-top:8px">Pattern Master</div></div><button class="secondary" onclick="showLevels()">EXIT</button></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="row"><span class="pill" id="qCount">QUESTION 1/5</span><span class="pill">⭐ <span id="scoreNow">0</span></span></div>
+<div class="question" id="question"></div><div class="answers" id="answers"></div>
+<div id="feedback" class="feedback hidden"></div>
+<button id="nextBtn" class="primary hidden" onclick="nextQuestion()">CONTINUE →</button>
+</section>
+<section id="result" class="panel hidden">
+<div class="sub" style="text-align:center">ROOM COMPLETE</div><h2 id="resultTitle" style="text-align:center">Excellent thinking!</h2><div class="bigscore" id="resultScore">0</div><p style="text-align:center">points earned in this room</p>
+<div class="stats"><div class="stat"><b id="resultMath">0</b><small>MATHS SCORE</small></div><div class="stat"><b id="resultMind">0</b><small>MIND SCORE</small></div></div>
+<p id="resultMessage"></p><button class="primary" onclick="showLevels()">BACK TO ROOMS</button>
+</section>
+<section id="final" class="panel hidden">
+<div class="orb">🏆</div><div class="sub" style="text-align:center">QUEST FINISHED</div><h1 style="text-align:center">Curious mind.<br><span class="accent">Stronger thinking.</span></h1>
+<div class="bigscore" id="finalTotal">0</div><p style="text-align:center">total points</p><div class="stats"><div class="stat"><b id="finalMath">0</b><small>MATHS POINTS</small></div><div class="stat"><b id="finalMind">0</b><small>MIND POINTS</small></div></div>
+<p>You practised calculation, pattern recognition, probability, money awareness and careful decision-making. Keep questioning claims and checking the evidence.</p><button class="primary" onclick="restart()">PLAY AGAIN</button>
+</section>
+<div class="footer">MIND QUEST • Learn, question, decide • Progress stays on this device</div>
+</main>
+<script>
+const rooms=[
+{name:"Pattern Master",icon:"🔢",topic:"Patterns & sequences",qs:[
+["What comes next? 2, 4, 8, 16, ___",["18","24","32","30"],2,"Each number is doubled. The next term is 16 × 2 = 32.","Pattern recognition helps us predict what comes next. But a pattern is a useful guess, not proof that every future event will follow it."],
+["What is the missing number? 5, 10, 15, ___, 25",["18","20","22","30"],1,"The sequence increases by 5, so the missing number is 20.","Our brains like to complete patterns quickly. Slow down and check the rule before choosing."],
+["Which number is different? 9, 16, 25, 36, 45",["16","25","36","45"],3,"9, 16, 25 and 36 are square numbers. 45 is not a perfect square.","A group can look consistent at first. Look for the rule that explains most of the examples."],
+["What comes next? 1, 1, 2, 3, 5, 8, ___",["10","11","13","15"],2,"Add the previous two numbers: 5 + 8 = 13.","When you recognise a familiar pattern, still verify it with the numbers given."],
+["A number is multiplied by 3 and then 2 is added. Starting with 4, what is the result?",["14","18","20","24"],0,"4 × 3 = 12, then 12 + 2 = 14. Correct answer: 14.", "Read instructions in order. In this question the correct result is 14; multiplication happens before addition."]]},
+{name:"Pressure Test",icon:"⏱️",topic:"Arithmetic & careful thinking",qs:[
+["A notebook costs ₹35. What do 3 notebooks cost?",["₹95","₹100","₹105","₹115"],2,"35 × 3 = ₹105.","A timer can make a simple task feel harder. Accuracy matters more than rushing."],
+["What is 15% of 200?",["15","20","30","35"],2,"10% of 200 is 20 and 5% is 10. Together, 30.","Breaking a problem into smaller steps can reduce mental load."],
+["A bus has 24 people. 7 get off and 5 get on. How many are aboard?",["20","21","22","26"],2,"24 − 7 + 5 = 22.","When a question has several steps, track each change instead of guessing the final number."],
+["Which is larger?",["0.7","0.65","They are equal","Cannot tell"],0,"0.70 is greater than 0.65.","Extra zeroes after a decimal can help compare place value. Check the numbers rather than relying on appearance."],
+["A class starts at 9:20 and lasts 45 minutes. When does it end?",["9:55","10:00","10:05","10:15"],2,"9:20 + 40 minutes = 10:00; plus 5 = 10:05.","Estimating first and then calculating is a useful way to catch mistakes."]]},
+{name:"Mind Tricks",icon:"🌀",topic:"Probability & perception",qs:[
+["A fair coin is flipped. What is the chance of heads?",["1 in 4","1 in 3","1 in 2","Certain"],2,"There are two equally likely outcomes, so heads has probability 1/2 or 50%.","A fair coin has no memory. Previous flips do not make heads 'due' on the next flip."],
+["A bag has 3 red balls and 1 blue ball. What is the chance of picking blue?",["1/4","1/3","1/2","3/4"],0,"There are 4 balls total and 1 is blue: probability = 1/4.","Use the total number of possible equally likely choices as the denominator."],
+["A fair six-sided die is rolled. Which result is most likely?",["1","6","All equally likely","3"],2,"Each face has the same chance: 1/6.","A memorable past result can feel more likely than it really is. Use the actual probabilities."],
+["You see a headline saying '90% success!' What should you check first?",["Who is selling it?","What does success mean and what is the evidence?","Share it immediately","Assume it is true"],1,"Check the definition, sample size, source and evidence behind the claim.","This is critical thinking: ask what a statistic means before accepting the conclusion."],
+["A spinner has 4 equal sections: 1 red, 1 blue and 2 green. What is the chance of green?",["1/4","1/2","3/4","1"],1,"Two of the four equal sections are green: 2/4 = 1/2.","A visual display can make proportions easier to understand. Count equal sections rather than guessing by colour area."]]},
+{name:"Money Trap",icon:"💰",topic:"Percentages & money awareness",qs:[
+["A ₹500 item has a 10% discount. What is the discount amount?",["₹5","₹25","₹50","₹100"],2,"10% of ₹500 = ₹50.","A discount percentage is not the same as the final price. Calculate the amount saved."],
+["After a 20% discount, a ₹1,000 item costs:",["₹700","₹750","₹800","₹900"],2,"20% of ₹1,000 is ₹200. ₹1,000 − ₹200 = ₹800.","Look at the final payable price, not only the size of the discount label."],
+["You have ₹300. You spend ₹85 and then ₹65. How much remains?",["₹140","₹150","₹160","₹170"],1,"300 − 85 − 65 = ₹150. Correct answer: ₹150.", "A budget is easier to track when you record each expense. The correct remaining amount is ₹150."],
+["Which is the better comparison for two differently sized snack packs?",["Only the biggest discount","Price per 100 g","The brightest packaging","The word 'SALE'"],1,"Compare the unit price, such as rupees per 100 g.","Marketing can draw attention to a discount. Unit pricing helps compare actual value."],
+["An online ad says 'Only 2 left!' What is a sensible response?",["Buy instantly","Check whether you need it and compare options","Borrow money","Assume it is the best deal"],1,"Pause, check your need, total cost and alternatives before deciding.","Urgency messages can pressure people into quick decisions. A pause gives you time to think."]]},
+{name:"Master Your Mind",icon:"🧠",topic:"Mixed maths & critical thinking",qs:[
+["What is the average of 4, 6 and 8?",["5","6","7","8"],1,"(4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6.","An average summarises a group. It does not tell you every individual value."],
+["A rectangle is 8 cm long and 5 cm wide. What is its area?",["13 cm²","26 cm²","40 cm²","80 cm²"],2,"Area = length × width = 8 × 5 = 40 cm².","Check the unit: area is measured in square units, not ordinary centimetres."],
+["If 4 pens cost ₹60, what is the cost of 1 pen at the same rate?",["₹10","₹12","₹15","₹20"],2,"60 ÷ 4 = ₹15 per pen.","Unit rates help you compare prices fairly."],
+["A claim is repeated by many social media accounts. What makes it reliable?",["The number of shares","A dramatic image","Evidence from trustworthy sources","Many comments"],2,"Reliable claims need evidence and credible sources, not just popularity.","This is a common reasoning trap: popularity is not proof. Check independent, trustworthy evidence."],
+["You get a maths question wrong. What is the most useful next step?",["Give up","Memorise the option only","Find the step where the error happened and try again","Assume you cannot learn it"],2,"Review the method, identify the error and practise a similar question.","Mistakes provide information about what to practise next. They do not define your ability."]]}
+];
+let mathScore=0,mindScore=0,roomIndex=0,qIndex=0,roomMath=0,roomMind=0,answered=false,completed=new Set();
+const $=id=>document.getElementById(id);
+function show(id){["home","levels","play","result","final"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function goHome(){show("home")}
+function showLevels(){show("levels");$("homeMath").textContent=mathScore;$("homeMind").textContent=mindScore;renderLevels()}
+function renderLevels(){let g=$("levelGrid");g.innerHTML="";rooms.forEach((r,i)=>{let b=document.createElement("button");b.className="level";b.innerHTML=`<span style="font-size:25px">${r.icon}</span><strong>${i+1}. ${r.name}</strong><small>${r.topic}<br>${completed.has(i)?"✓ Completed":"5 questions"}</small>`;b.onclick=()=>startRoom(i);g.appendChild(b)})}
+function startRoom(i){roomIndex=i;qIndex=0;roomMath=0;roomMind=0;show("play");renderQuestion()}
+function renderQuestion(){answered=false;let r=rooms[roomIndex],q=r.qs[qIndex];$("levelTag").textContent=`LEVEL ${roomIndex+1}`;$("levelName").textContent=r.name;$("qCount").textContent=`QUESTION ${qIndex+1}/5`;$("scoreNow").textContent=roomMath+roomMind;$("bar").style.width=(qIndex/5*100)+"%";$("question").textContent=q[0];$("answers").innerHTML="";$("feedback").classList.add("hidden");$("nextBtn").classList.add("hidden");q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>choose(i);$("answers").appendChild(b)})}
+function choose(i){if(answered)return;answered=true;let q=rooms[roomIndex].qs[qIndex],correct=i===q[2];if(correct){mathScore+=10;roomMath+=10;mindScore+=5;roomMind+=5}else{mindScore+=2;roomMind+=2}
+[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+$("feedback").classList.remove("hidden");$("feedback").innerHTML=`<h3 style="color:${correct?'var(--green)':'var(--gold)'}">${correct?'✓ Correct!':'Not quite — learn from it.'}</h3><p><b>Maths:</b> ${q[3]}</p><p><b>Mind insight:</b> ${q[4]}</p><p class="notice">+${correct?10:0} Maths points • +${correct?5:2} Mind points</p>`;$("scoreNow").textContent=roomMath+roomMind;$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=qIndex===4?"FINISH ROOM →":"NEXT QUESTION →"}
+function nextQuestion(){if(qIndex<4){qIndex++;renderQuestion()}else finishRoom()}
+function finishRoom(){completed.add(roomIndex);$("bar").style.width="100%";$("resultScore").textContent=roomMath+roomMind;$("resultMath").textContent=roomMath;$("resultMind").textContent=roomMind;$("resultTitle").textContent=roomMath>=40?"Excellent work!":"Room completed!";$("resultMessage").textContent="You completed "+rooms[roomIndex].name+". Read the insights and try the room again whenever you want to practise.";show("result");if(completed.size===5){$("resultMessage").textContent+=" You have completed all five rooms!";}}
+function restart(){mathScore=0;mindScore=0;completed.clear();showLevels()}
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
